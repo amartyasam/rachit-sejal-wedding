@@ -47,21 +47,30 @@ section{position:relative;padding-block:64px}
 #intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 40%,#FFFBF0 0%,var(--cream) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:24px;-webkit-tap-highlight-color:transparent;transition:opacity .55s ease,transform .7s ease}
 #intro.leave{opacity:0;transform:scale(1.08);pointer-events:none}
 #player{position:relative;width:min(80vw,340px);aspect-ratio:1;mix-blend-mode:multiply;transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
-#player img{width:100%;height:100%}
+#player{perspective:900px}
+#player > img{position:absolute;left:0;top:0;width:100%;height:100%}
+#player > img.closed{left:-3.6%;top:4.5%;width:105.6%;height:97.4%;transition:opacity .3s ease}
+#player > img.base{clip-path:inset(49.5% 0 0 0);opacity:0;transition:opacity .3s ease}
+#player > img.lid{clip-path:inset(0 0 50.5% 0);opacity:0;transform-origin:50% 49.5%;transform:rotateX(-86deg);transition:transform .85s cubic-bezier(.3,1.25,.55,1) .12s,opacity .15s ease .1s}
+#player.open > img.closed{opacity:0}
+#player.open > img.base{opacity:1}
+#player.open > img.lid{opacity:1;transform:rotateX(0)}
+#player .dancers{opacity:0;transition:opacity .45s ease .55s}
+#player.open .dancers{opacity:1}
+#intro.opened .tap{opacity:0;transition:opacity .3s ease}
 #player .sheen{position:absolute;left:22.5%;top:49.6%;width:47.6%;height:13.6%;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .6s ease}
 #player .sheen::before{content:"";position:absolute;left:0;top:-145%;width:100%;height:390%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 8%,rgba(255,255,255,.38) 12%,transparent 18% 50%,rgba(255,255,255,.3) 58%,transparent 64%);transform:scaleY(.256);animation:spin 1.6s linear infinite}
-#player.open{transform:scale(1.06) rotate(-1deg)}
-#player.open .sheen{opacity:1}
+#player.open{transform:none}
+#player.open .sheen{opacity:1;transition-delay:.5s}
 /* Miniature couple dancing on the record, like a music-box topper */
 #player .dancers{position:absolute;left:46.1%;top:57.2%;width:29%;transform:translate(-50%,-100%);pointer-events:none}
 #player .orbit,#player .twirl{display:block;position:relative}
 #player .twirl img{display:block;width:100%;height:auto}
 #player .twirl .back{position:absolute;left:0;top:0;opacity:0}
 #player .shadow{position:absolute;left:18%;right:18%;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(ellipse,rgba(40,25,15,.35),rgba(40,25,15,0) 70%)}
-#player.open .orbit{animation:orbit 9.6s linear infinite}
-#player.open .twirl{animation:twirl 3.2s linear infinite, hop 0.8s ease-in-out infinite}
-#player.open .twirl .front{animation:showFront 3.2s linear infinite}
-#player.open .twirl .back{animation:showBack 3.2s linear infinite}
+#player.open .twirl{animation:twirl 1.8s linear .55s infinite}
+#player.open .twirl .front{animation:showFront 1.8s linear .55s infinite}
+#player.open .twirl .back{animation:showBack 1.8s linear .55s infinite}
 @keyframes twirl{0%{transform:scaleX(1)}12.5%{transform:scaleX(.7)}25%{transform:scaleX(.04)}37.5%{transform:scaleX(.7)}50%{transform:scaleX(1)}62.5%{transform:scaleX(.7)}75%{transform:scaleX(.04)}87.5%{transform:scaleX(.7)}100%{transform:scaleX(1)}}
 @keyframes showFront{0%,24.9%{opacity:1}25%,74.9%{opacity:0}75%,100%{opacity:1}}
 @keyframes showBack{0%,24.9%{opacity:0}25%,74.9%{opacity:1}75%,100%{opacity:0}}
@@ -264,7 +273,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
 
 <!-- 1. Opening screen -->
 <div id="intro" role="button" tabindex="0" aria-label="Tap to open the invitation">
-  <div id="player"><img src="images/player.webp" width="900" height="900" alt="" fetchpriority="high"><span class="sheen"></span><span class="dancers" aria-hidden="true"><span class="orbit"><span class="shadow"></span><span class="twirl"><img class="front" src="images/dance-front.webp" width="520" height="677" alt=""><img class="back" src="images/dance-back.webp" width="520" height="669" alt=""></span></span></span></div>
+  <div id="player"><img class="closed" src="images/player-closed.webp" width="950" height="877" alt="" fetchpriority="high"><img class="base" src="images/player.webp" width="900" height="900" alt=""><img class="lid" src="images/player.webp" width="900" height="900" alt=""><span class="sheen"></span><span class="dancers" aria-hidden="true"><span class="orbit"><span class="shadow"></span><span class="twirl"><img class="front" src="images/dance-front.webp" width="520" height="677" alt=""><img class="back" src="images/dance-back.webp" width="520" height="669" alt=""></span></span></span></div>
   <p class="script names" id="introNames"></p>
   <span class="tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5h-.6c-2 0-3.4-.8-4.6-2.4L4.2 14.3a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg><span id="tapText"></span></span>
 </div>
@@ -741,9 +750,9 @@ var intro = $("intro"), opened = false;
 function openInvite(){
   if (opened) return; opened = true;
   play();
-  $("player").classList.add("open"); drive();
-  setTimeout(function(){ intro.classList.add("leave"); document.body.classList.remove("locked"); musicBtn.hidden = !C.music; drive(); cards.forEach(function(c){ c.repaint(); }); }, reduce ? 150 : 650);
-  setTimeout(function(){ intro.hidden = true; }, reduce ? 500 : 1300);
+  $("player").classList.add("open"); intro.classList.add("opened"); setTimeout(drive, reduce ? 0 : 2600);
+  setTimeout(function(){ intro.classList.add("leave"); document.body.classList.remove("locked"); musicBtn.hidden = !C.music; drive(); cards.forEach(function(c){ c.repaint(); }); }, reduce ? 150 : 2900);
+  setTimeout(function(){ intro.hidden = true; }, reduce ? 500 : 3550);
 }
 intro.addEventListener("click", openInvite);
 intro.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvite(); } });
