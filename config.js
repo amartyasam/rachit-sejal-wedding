@@ -67,7 +67,7 @@ window.INVITE = {
       tagline: "A warm welcome, good food and the sea breeze",
       date: "2027-02-14", start: "21:30", end: "23:59",
       times: ["Dinner · 09:30 PM onwards"],
-      venue: "Sterling Resort", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
+      venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
       image: "images/event-welcome.webp", color: "#1B2A4A"
     },
     {
@@ -75,7 +75,7 @@ window.INVITE = {
       tagline: "The family arrives with blessings, gifts and glee",
       date: "2027-02-15", start: "10:00", end: "13:00",
       times: ["Mayra · 10:00 AM onwards"],
-      venue: "Sterling Resort", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
+      venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
       image: "images/event-mayra.webp", color: "#B8891A"
     },
     {
@@ -83,7 +83,7 @@ window.INVITE = {
       tagline: "Songs, dance and a whole lot of drama",
       date: "2027-02-15", start: "18:00", end: "23:30",
       times: ["Sangeet · 06:00 PM onwards"],
-      venue: "Sterling Resort", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
+      venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
       image: "images/event-sangeet.webp", color: "#A8656F"
     },
     {
@@ -91,7 +91,7 @@ window.INVITE = {
       tagline: "Golden hues, games and hearts full of joy",
       date: "2027-02-16", start: "09:30", end: "13:00",
       times: ["Carnival & Haldi · 09:30 AM onwards"],
-      venue: "Sterling Resort", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
+      venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
       image: "images/event-haldi.webp", color: "#2F5D3A"
     },
     {
@@ -99,7 +99,7 @@ window.INVITE = {
       tagline: "A warm meeting of the two families",
       date: "2027-02-16", start: "16:00", end: "17:00",
       times: ["Korath · 04:00 PM onwards"],
-      venue: "Sterling Resort", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
+      venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
       image: "images/event-korath.webp", color: "#6B3A5B"
     },
     {
@@ -107,7 +107,7 @@ window.INVITE = {
       tagline: "Dhol, dance and the groom on his way",
       date: "2027-02-16", start: "17:00", end: "19:00",
       times: ["Baraat · 05:00 PM onwards"],
-      venue: "Sterling Resort", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
+      venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
       image: "images/event-baraat.webp", color: "#6E1F2A"
     },
     {
@@ -115,7 +115,7 @@ window.INVITE = {
       tagline: "Garlands exchanged, a forever begins",
       date: "2027-02-16", start: "19:30", end: "23:59",
       times: ["Varmala & Reception · 07:30 PM onwards"],
-      venue: "Sterling Resort", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
+      venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
       image: "images/event-reception.webp", color: "#5F6B2F"
     }
   ],
