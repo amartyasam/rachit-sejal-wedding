@@ -17,7 +17,8 @@ window.INVITE = {
   coverLine: "We're so happy to celebrate these days with you in",
   place: "Puri",
   coverDates: "14th, 15th & 16th February 2027",
-  hashtag: "#RachitKiSejal",       /* PLACEHOLDER: replace with the couple's hashtag */
+  hashtag: "#SachMuchInLove",
+  instagram: "",                   /* e.g. "https://www.instagram.com/handle/": shows a Follow button when set */
 
   /* ---------- Ganesh ji invitation slide ---------- */
   invitation: {
@@ -32,14 +33,14 @@ window.INVITE = {
       "Granddaughter of Shri Bijay Kumar Dalmia & Shrimati Sushila Devi",
       "Daughter of Mr Shiv Kumar Dalmia & Mrs Kavita Devi"
     ],
-    when: "14th, 15th & 16th February 2027 · Sterling Puri",
+    when: "14th, 15th & 16th February 2027 · Sterling Puri, Puri",
     closing: "Your presence and blessings will make our celebrations complete.",
     regards: "Regards, Kedia & Dalmia Family"
   },
 
   /* ---------- Countdown ---------- */
   countdownTo: "2027-02-16T19:30:00+05:30",
-  countdownLabel: "Until 14th, 15th & 16th February 2027",
+  countdownLabel: "Until we begin forever",
 
   /* ---------- Bride & groom section ---------- */
   blessing: "With the divine blessings of God, we request your graceful presence at the wedding celebration of",
@@ -68,7 +69,7 @@ window.INVITE = {
       date: "2027-02-14", start: "21:30", end: "23:59",
       times: ["Dinner · 09:30 PM onwards"],
       venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
-      image: "images/event-welcome.webp", color: "#1B2A4A"
+      image: "images/event-welcome.webp", color: "#1B2A4A", alt: "#9AA6BF", bg: "#EEF1F6"
     },
     {
       name: "Mayra", theme: "Gifts of Love",
@@ -76,7 +77,7 @@ window.INVITE = {
       date: "2027-02-15", start: "10:00", end: "13:00",
       times: ["Mayra · 10:00 AM onwards"],
       venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
-      image: "images/event-mayra.webp", color: "#B8891A"
+      image: "images/event-mayra.webp", color: "#A8780F", alt: "#9C84C4", bg: "#F8F0DC"
     },
     {
       name: "Sangeet", theme: "The Night of Music",
@@ -84,7 +85,7 @@ window.INVITE = {
       date: "2027-02-15", start: "18:00", end: "23:30",
       times: ["Sangeet · 06:00 PM onwards"],
       venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
-      image: "images/event-sangeet.webp", color: "#A8656F"
+      image: "images/event-sangeet.webp", color: "#A35F69", alt: "#2E7C86", bg: "#F6E9E5"
     },
     {
       name: "Carnival & Haldi", theme: "The Colour Carnival",
@@ -92,7 +93,7 @@ window.INVITE = {
       date: "2027-02-16", start: "09:30", end: "13:00",
       times: ["Carnival & Haldi · 09:30 AM onwards"],
       venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
-      image: "images/event-haldi.webp", color: "#2F5D3A"
+      image: "images/event-haldi.webp", color: "#2F5D3A", alt: "#E58FA4", bg: "#F7EEEF"
     },
     {
       name: "Korath", theme: "Two Families, One Bond",
@@ -100,7 +101,7 @@ window.INVITE = {
       date: "2027-02-16", start: "16:00", end: "17:00",
       times: ["Korath · 04:00 PM onwards"],
       venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
-      image: "images/event-korath.webp", color: "#6B3A5B"
+      image: "images/event-korath.webp", color: "#6B3A5B", alt: "#6B7A3A", bg: "#F4ECEE"
     },
     {
       name: "Baraat", theme: "The Grand Arrival",
@@ -108,7 +109,7 @@ window.INVITE = {
       date: "2027-02-16", start: "17:00", end: "19:00",
       times: ["Baraat · 05:00 PM onwards"],
       venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
-      image: "images/event-baraat.webp", color: "#6E1F2A"
+      image: "images/event-baraat.webp", color: "#6E1F2A", alt: "#B98A3E", bg: "#F6ECE6"
     },
     {
       name: "Varmala & Reception", theme: "A Promise of Always",
@@ -116,24 +117,18 @@ window.INVITE = {
       date: "2027-02-16", start: "19:30", end: "23:59",
       times: ["Varmala & Reception · 07:30 PM onwards"],
       venue: "Sterling Puri", area: "Puri, Odisha", mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z",
-      image: "images/event-reception.webp", color: "#5F6B2F"
+      image: "images/event-reception.webp", color: "#6E1F2A", alt: "#6B7A3A", bg: "#F3EEE4"
     }
   ],
 
   /* ---------- Dress code: TO BE SHARED ----------
      Example: dressCode: [{ event: "Sangeet", label: "Glitz & glam", palette: ["#7A1F4B", "#C9A04A"] }]
      Leave it as null and the section stays hidden. */
-  dressCode: [
-    { event: "Welcome Dinner", label: "Dark blue & white, with a touch of shimmer",
-      palette: [["#1B2A4A","Midnight blue"],["#F7F6F1","Ivory white"],["#C7CCD8","Silver shimmer"]] },
-    { event: "Mayra", label: "Dress in your vibrant festive best",
-      palette: [["#F3E6CC","Cream"],["#D9A21E","Mustard"],["#B9A2D4","Lilac"]] },
-    { event: "Sangeet", label: "Shimmer, sparkle & bling ✨",
-      palette: [["#C98B8B","Dusty rose"],["#B08968","Light brown"],["#2E7C86","Teal blue"]] },
-    { event: "Carnival & Haldi", label: "Pastel hues & floral vibes 🌸",
-      palette: [["#2F5D3A","Forest green"],["#F2A7B8","Pink"]] },
-    { event: "Wedding", label: "Dress in your timeless royal best",
-      palette: [["#6E1F2A","Maroon"],["#6B7A3A","Olive green"],["#6B3A5B","Plum"]] }
+  dressCode: [                    /* add image: "images/dress-....webp" when the illustrations are ready */
+    { event: "Mayra", label: "Vibrant festive best", image: "" },
+    { event: "Sangeet", label: "Shimmer, sparkle & bling", image: "" },
+    { event: "Carnival & Haldi", label: "Pastel hues & floral vibes", image: "" },
+    { event: "Wedding", label: "Timeless royal best", image: "" }
   ],
 
   /* ---------- Venue / your stay ---------- */
