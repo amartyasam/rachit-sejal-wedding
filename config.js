@@ -18,7 +18,7 @@ window.INVITE = {
   place: "Puri",
   coverDates: "14th, 15th & 16th February 2027",
   hashtag: "#SachMuchInLove",
-  instagram: "",                   /* e.g. "https://www.instagram.com/handle/": shows a Follow button when set */
+  instagram: "https://www.instagram.com/sachmuchinlove/",                   /* e.g. "https://www.instagram.com/handle/": shows a Follow button when set */
 
   /* ---------- Ganesh ji invitation slide ---------- */
   invitation: {
@@ -125,10 +125,10 @@ window.INVITE = {
      Example: dressCode: [{ event: "Sangeet", label: "Glitz & glam", palette: ["#7A1F4B", "#C9A04A"] }]
      Leave it as null and the section stays hidden. */
   dressCode: [                    /* add image: "images/dress-....webp" when the illustrations are ready */
-    { event: "Mayra", label: "Vibrant festive best", image: "" },
-    { event: "Sangeet", label: "Shimmer, sparkle & bling", image: "" },
-    { event: "Carnival & Haldi", label: "Pastel hues & floral vibes", image: "" },
-    { event: "Wedding", label: "Timeless royal best", image: "" }
+    { event: "Mayra", label: "Vibrant festive best", image: "images/dress-mayra.webp" },
+    { event: "Sangeet", label: "Shimmer, sparkle & bling", image: "images/dress-sangeet.webp" },
+    { event: "Carnival & Haldi", label: "Pastel hues & floral vibes", image: "images/dress-haldi.webp" },
+    { event: "Wedding", label: "Timeless royal best", image: "images/dress-wedding.webp" }
   ],
 
   /* ---------- Venue / your stay ---------- */
