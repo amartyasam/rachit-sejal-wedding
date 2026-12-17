@@ -246,6 +246,27 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
 
 .tagband{text-align:center;padding-block:46px;background:linear-gradient(180deg,rgba(30,91,102,0),rgba(30,91,102,.07),rgba(30,91,102,0))}
 .tagbig{font-family:var(--script);font-size:clamp(2.6rem,12vw,3.6rem);color:var(--teal);margin-top:6px;line-height:1.15;word-break:break-word}
+
+/* tap-to-reveal cards */
+.scratch canvas{cursor:pointer;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.scratch canvas.done{opacity:0;transform:scale(1.18);pointer-events:none}
+.popme{animation:popme 1.5s ease-in-out infinite;will-change:transform}
+@keyframes popme{0%,100%{transform:translateY(0) scale(1)}18%{transform:translateY(-10px) scale(1.03)}32%{transform:translateY(0) scale(.99)}44%{transform:translateY(-4px) scale(1.01)}56%{transform:translateY(0) scale(1)}}
+.tapbadge{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:6px 14px 5px;font-family:var(--caps);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 8px 18px -10px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap;transition:opacity .4s ease}
+.tapbadge svg{width:15px;height:15px}
+.revealed .tapbadge{opacity:0}
+.cdbox{position:relative;max-width:420px;margin:26px auto 24px}
+.oval .tapbadge{bottom:-8px}
+.sparks{position:absolute;inset:0;pointer-events:none;z-index:4}
+.sparks i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--k);animation:spark .9s ease-out forwards}
+@keyframes spark{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.3);opacity:0}}
+/* scroll scribbles */
+.scrib{display:flex;flex-direction:column;align-items:center;margin:34px auto 0;color:var(--teal);opacity:.85;text-decoration:none;width:max-content}
+.scrib span{font-family:"Great Vibes",cursive;font-size:1.55rem;line-height:1;transform:rotate(-4deg)}
+.scrib svg{width:46px;height:62px;margin-top:2px;animation:bob 1.8s ease-in-out infinite}
+.scrib path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160}
+.reveal.in .scrib path,.scrib.in path{animation:draw 1.4s ease forwards .3s}
+@keyframes draw{to{stroke-dashoffset:0}}
 /* ---------- Event cards ---------- */
 .day{margin-top:34px;text-align:center}
 .day h3{font-family:var(--caps);font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-size:1.05rem;margin:0}
@@ -292,7 +313,8 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
 :focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .tap,.keep svg,#player.open .spin{animation:none}
+  .tap,.keep svg,#player.open .spin,.popme,.scrib svg{animation:none}
+  .scrib path{stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -336,6 +358,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
       <p class="lead" id="invClose"></p>
       <p class="regards" id="regards"></p>
     </div>
+    <a class="scrib" href="#countdown" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
   </div>
 </section>
 
@@ -346,16 +369,20 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
   <div class="wrap reveal">
     <h2 class="h-caps">Countdown</h2>
     <p class="sub-caps" id="cdLabel" style="margin-top:6px"></p>
-    <div class="scratch" id="cdScratch" style="max-width:420px;margin:0 auto">
+    <div class="cdbox popme" id="cdBox">
+    <div class="scratch" id="cdScratch">
       <div class="count" aria-live="polite">
         <div><b id="cdD">--</b><span>Days</span></div>
         <div><b id="cdH">--</b><span>Hours</span></div>
         <div><b id="cdM">--</b><span>Minutes</span></div>
         <div><b id="cdS">--</b><span>Seconds</span></div>
       </div>
-      <canvas data-label="Scratch here" data-color="#2C9FB0"></canvas>
+      <canvas data-label="Tap to reveal" data-color="#2C9FB0"></canvas>
     </div>
-    <p class="hint">Scratch or tap the card to reveal</p>
+    <span class="tapbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4.6 15.4a1.6 1.6 0 0 1 2.5-2L9 15"/></svg> Tap me</span>
+    </div>
+    <p class="hint">Tap the card to see how long until we begin forever</p>
+    <a class="scrib" href="#couple" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
   </div>
 </section>
 
@@ -364,13 +391,15 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
   <div class="wrap reveal">
     <h2 class="h-caps">Bride &amp; Groom</h2>
     <p class="lead" id="blessing"></p>
-    <div class="oval">
+    <div class="oval popme">
       <div class="ph"><img id="couplePhoto" alt="The couple"></div>
-      <div class="scratch"><canvas data-label="Scratch to reveal" data-color="#8FAE9A"></canvas></div>
+      <div class="scratch"><canvas data-label="Tap to reveal" data-color="#8FAE9A"></canvas></div>
+      <span class="tapbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4.6 15.4a1.6 1.6 0 0 1 2.5-2L9 15"/></svg> Tap me</span>
       <svg class="orn top" viewBox="0 0 120 40" aria-hidden="true"><path d="M0 30 H44 M76 30 H120" stroke="#C9A04A" stroke-width="1"/><path d="M60 4 C52 14 52 24 60 34 C68 24 68 14 60 4Z" fill="#C9A04A"/><path d="M60 34 C50 32 44 26 41 19 C49 19 56 24 60 34Z M60 34 C70 32 76 26 79 19 C71 19 64 24 60 34Z" fill="#D9B566"/><circle cx="40" cy="30" r="2" fill="#C9A04A"/><circle cx="80" cy="30" r="2" fill="#C9A04A"/></svg>
       <svg class="orn bot" viewBox="0 0 120 20" aria-hidden="true"><path d="M0 10 H50 M70 10 H120" stroke="#C9A04A" stroke-width="1"/><path d="M60 3 L67 10 L60 17 L53 10Z" fill="#C9A04A"/></svg>
     </div>
     <div id="people"></div>
+    <a class="scrib" href="#story" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
   </div>
 </section>
 
@@ -387,6 +416,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
     <button class="snav next" type="button" aria-label="Next photo">›</button>
   </div>
   <p class="scount" id="scount" aria-live="polite"></p>
+  <a class="scrib reveal" href="#celebrations" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
 </section>
 
 <svg class="garland" viewBox="0 0 400 70" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-garland></svg>
@@ -398,6 +428,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
     <p class="lead">Three days, seven celebrations, one forever.</p>
     <p class="sub-caps" style="margin-top:10px">Tap an event to see the details</p>
     <div id="days"></div>
+    <a class="scrib" href="#dresscode" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
   </div>
 </section>
 
@@ -413,6 +444,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
     <h2 class="h-caps">Dress Code</h2>
     <p class="lead">A celebration of style and tradition. Find your perfect look for every occasion.</p>
     <div class="dress" id="dress"></div>
+    <a class="scrib" href="#stay" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
   </div>
 </section>
 
@@ -432,6 +464,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
     <p class="venue-name" id="hotel"></p>
     <p class="venue-addr" id="hotelArea"></p>
     <p style="text-align:center;margin-top:16px"><a class="btn alt" id="stayMap"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Open in Maps</a></p>
+    <a class="scrib" href="#rsvp" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
   </div>
 </section>
 
@@ -705,36 +738,31 @@ $("sides").addEventListener("click", function(e){
 
 /* ---------- Scratch cards ---------- */
 function scratchCard(cv){
-  var wrap = cv.parentNode, ctx = cv.getContext("2d"), done = false, moves = 0;
+  var wrap = cv.parentNode, ctx = cv.getContext("2d"), done = false, host = cv.closest(".popme") || wrap;
   function paint(){
     var r = wrap.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
     if (!r.width) return;
     cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = cv.dataset.color; ctx.fillRect(0, 0, r.width, r.height);
     ctx.fillStyle = "rgba(255,255,255,.12)";
     for (var i = 0; i < 260; i++) ctx.fillRect((i * 97) % r.width, (i * 53) % r.height, 2, 2);
-    ctx.fillStyle = "rgba(255,255,255,.92)"; ctx.font = "15px Marcellus, Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.font = "16px Marcellus, Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(cv.dataset.label.toUpperCase().split("").join(String.fromCharCode(8202)), r.width / 2, r.height / 2);
   }
   paint();
-  function rub(x, y, rad){
-    var r = cv.getBoundingClientRect();
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.beginPath(); ctx.arc(x - r.left, y - r.top, rad, 0, Math.PI * 2); ctx.fill();
-    if (++moves % 6 === 0) check();
+  function finish(){
+    if (done) return; done = true;
+    cv.classList.add("done"); host.classList.remove("popme"); host.classList.add("revealed");
+    if (!reduce) {
+      var sp = document.createElement("div"); sp.className = "sparks"; var cols = ["#D9A21E","#F7B7A3","#2C9FB0","#fff"];
+      for (var i = 0; i < 18; i++) { var a = i / 18 * Math.PI * 2, d = 60 + (i % 3) * 30, e = document.createElement("i");
+        e.style.cssText = "--x:" + Math.cos(a) * d + "px;--y:" + Math.sin(a) * d + "px;--k:" + cols[i % 4]; sp.appendChild(e); }
+      host.appendChild(sp); setTimeout(function(){ sp.remove(); }, 1000);
+    }
   }
-  function check(){
-    var d = ctx.getImageData(0, 0, cv.width, cv.height).data, clear = 0, n = 0;
-    for (var i = 3; i < d.length; i += 4 * 40) { n++; if (d[i] < 20) clear++; }
-    if (clear / n > 0.42) finish();
-  }
-  function finish(){ if (done) return; done = true; cv.classList.add("done"); }
-  var down = false;
-  cv.addEventListener("pointerdown", function(e){ down = true; cv.setPointerCapture(e.pointerId); rub(e.clientX, e.clientY, 46); check(); });
-  cv.addEventListener("pointermove", function(e){ if (down) rub(e.clientX, e.clientY, 24); });
-  cv.addEventListener("pointerup", function(){ down = false; check(); });
-  cv.addEventListener("pointercancel", function(){ down = false; });
+  cv.addEventListener("click", finish);
+  cv.setAttribute("role", "button"); cv.setAttribute("tabindex", "0"); cv.setAttribute("aria-label", "Tap to reveal");
+  cv.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); finish(); } });
   window.addEventListener("resize", function(){ if (!done) paint(); });
   return {repaint:paint};
 }
