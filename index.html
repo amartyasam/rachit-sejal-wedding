@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wedding Invitation</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
 <meta name="theme-color" content="#FBF5E3">
 <script src="config.js"></script>
 <style>
@@ -96,14 +98,15 @@ section{position:relative;padding-block:64px}
 .cover-text{z-index:1}
 @media (min-aspect-ratio:3/5){#cover{height:auto;min-height:0;aspect-ratio:1520/2688;max-width:520px;margin:0 auto;border-radius:0 0 26px 26px}}
 .cover-text{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top,0px));text-align:center;padding-inline:18px}
-.cover-text .names{font-size:clamp(3.7rem,16.5vw,5.4rem);color:#123F48;line-height:1.02;text-shadow:0 2px 12px rgba(255,251,240,.95)}
+.cover-text .names{font-size:clamp(2.9rem,12.5vw,4.1rem);color:#123F48;line-height:1.02;text-shadow:0 2px 12px rgba(255,251,240,.95)}
 .cover-text .lead{color:#22363a;margin-top:6px;font-size:1.12rem;font-weight:600}
 .place{font-family:var(--caps);letter-spacing:.26em;text-transform:uppercase;color:#123F48;font-size:1.5rem;margin-top:2px}
-.cover-dates{font-family:"Lora",Georgia,serif;font-weight:500;color:#123F48;font-size:clamp(1.25rem,5.4vw,1.5rem);margin-top:4px;letter-spacing:.01em}
+.cover-dates{font-family:var(--body);font-style:italic;font-weight:600;color:#123F48;font-size:clamp(1.35rem,5.8vw,1.6rem);margin-top:4px;letter-spacing:.02em}
 .hashtag{display:inline-block;margin-top:10px;font-family:var(--caps);letter-spacing:.1em;font-size:clamp(.86rem,3.6vw,.98rem);color:#fff;background:linear-gradient(135deg,#1E5B66,#2C7A86);border-radius:999px;padding:7px 16px 6px;box-shadow:0 6px 14px -8px rgba(18,63,72,.8)}
 .cover-dates b{font-weight:500;border-left:1px solid var(--teal);border-right:1px solid var(--teal);padding:0 12px}
-.keep{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;font-family:var(--caps);font-size:.74rem;letter-spacing:.3em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.keep svg{display:block;margin:6px auto 0;width:16px;height:22px;animation:bob 1.8s ease-in-out infinite}
+.keep{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:10px 22px 8px;border-radius:999px;background:rgba(18,63,72,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(233,207,138,.85);font-family:var(--caps);font-size:.86rem;letter-spacing:.24em;text-transform:uppercase;color:#FFF6DC;white-space:nowrap;text-decoration:none;animation:keepglow 2.2s ease-in-out infinite}
+.keep svg{display:block;width:16px;height:20px;color:#E9CF8A;animation:bob 1.6s ease-in-out infinite}
+@keyframes keepglow{0%,100%{box-shadow:0 0 0 0 rgba(233,207,138,.55),0 8px 20px -8px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 9px rgba(233,207,138,0),0 8px 20px -8px rgba(0,0,0,.6)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 
 /* ---------- Florals and dividers ---------- */
@@ -186,7 +189,7 @@ section{position:relative;padding-block:64px}
 
 /* ---------- Footer monogram ---------- */
 footer{padding-block:40px calc(96px + env(safe-area-inset-bottom,0px));text-align:center}
-.mono{width:min(78vw,300px);margin:18px auto 0}
+.mono{width:min(62vw,240px);height:auto;margin:18px auto 0;display:block}
 footer p{color:var(--muted);font-style:italic;margin-top:14px}
 
 
@@ -205,7 +208,8 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
 .inv-person .script{font-size:clamp(2.6rem,11vw,3.2rem)}
 .inv-person p:not(.script){font-size:.98rem;color:var(--muted)}
 .inv-when{font-family:var(--body);font-weight:600;color:var(--teal);font-size:1.12rem;margin-top:4px}
-.regards{font-family:var(--script);font-size:2rem;color:var(--teal);margin-top:14px}
+.regards{font-family:var(--script);font-size:2rem;color:var(--teal);margin-top:14px;line-height:1.15}
+.regards span{display:block;white-space:nowrap;font-size:clamp(1.55rem,7.4vw,2.1rem)}
 .person .role{font-family:var(--caps);letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--muted)}
 
 /* ---------- Our story: photos with captions ---------- */
@@ -262,11 +266,36 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
 @keyframes spark{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.3);opacity:0}}
 /* scroll scribbles */
 .scrib{display:flex;flex-direction:column;align-items:center;margin:34px auto 0;color:var(--teal);opacity:.85;text-decoration:none;width:max-content}
-.scrib span{font-family:"Great Vibes",cursive;font-size:1.55rem;line-height:1;transform:rotate(-4deg)}
+.scrib span{font-family:var(--body);font-style:italic;font-weight:500;font-size:1.22rem;letter-spacing:.14em;line-height:1;display:flex;align-items:center;gap:10px}
+.scrib span::before,.scrib span::after{content:"";width:22px;height:1px;background:var(--gold)}
 .scrib svg{width:46px;height:62px;margin-top:2px;animation:bob 1.8s ease-in-out infinite}
 .scrib path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160}
 .reveal.in .scrib path,.scrib.in path{animation:draw 1.4s ease forwards .3s}
 @keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- Families ---------- */
+#families{padding-block:40px 56px}
+.fam{background:var(--paper);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;border-radius:18px;padding:30px 18px 28px;text-align:center;box-shadow:0 24px 50px -30px rgba(30,60,64,.45);margin-top:24px}
+.fam-col h3{font-family:var(--script);font-weight:400;font-size:clamp(2.1rem,9vw,2.6rem);color:var(--teal);margin:0 0 10px;line-height:1.1}
+.fam-col ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fam-col li b{display:block;font-family:var(--body);font-weight:600;font-size:1.08rem;color:var(--ink);line-height:1.25;text-wrap:balance}
+.fam-col li span{display:block;font-family:var(--caps);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.fam-col .fam-end{font-family:var(--body);font-style:italic;font-size:1.12rem;color:var(--teal);margin-top:14px}
+.fam-sep{display:flex;align-items:center;justify-content:center;gap:12px;margin:24px auto}
+.fam-sep span{height:1px;width:70px;background:var(--line)}
+.fam-sep i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+@media (min-width:860px){#families .wrap{max-width:1000px}.fam{display:grid;grid-template-columns:1fr auto 1fr;gap:10px 26px;padding:36px 30px}.fam-sep{flex-direction:column;margin:0}.fam-sep span{width:1px;height:auto;flex:1}}
+/* ---------- RSVP contacts ---------- */
+.rc{display:grid;gap:18px;margin-top:20px}
+.rc-side h3{font-family:var(--caps);font-weight:400;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.rc-p{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 16px;margin-top:8px;text-align:left}
+.rc-p b{font-family:var(--body);font-weight:600;font-size:1.1rem;color:var(--ink);display:block;line-height:1.15}
+.rc-p small{font-size:.92rem;color:var(--muted);letter-spacing:.02em}
+.rc-acts{display:flex;gap:8px;flex:none}
+.rc-acts a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--teal)}
+.rc-acts a.wa{background:#1FA855}
+.rc-acts svg{width:18px;height:18px}
+@media (min-width:760px){.rc{grid-template-columns:1fr 1fr;gap:26px}}
 /* ---------- Event cards ---------- */
 .day{margin-top:34px;text-align:center}
 .day h3{font-family:var(--caps);font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-size:1.05rem;margin:0}
@@ -313,7 +342,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
 :focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .tap,.keep svg,#player.open .spin,.popme,.scrib svg{animation:none}
+  .tap,.keep,.keep svg,#player.open .spin,.popme,.scrib svg{animation:none}
   .scrib path{stroke-dashoffset:0}
 }
 </style>
@@ -340,7 +369,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
     <p class="cover-dates" id="coverDates"></p>
     <p class="hashtag" id="coverTag"></p>
   </div>
-  <p class="keep">Keep scrolling<svg viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2V19M2 13L8 20L14 13"/></svg></p>
+  <a class="keep" href="#invite">Keep scrolling<svg viewBox="0 0 16 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2V19M2 13L8 20L14 13"/></svg></a>
 </header>
 
 <!-- 3. Ganesh ji invitation -->
@@ -399,7 +428,14 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
       <svg class="orn bot" viewBox="0 0 120 20" aria-hidden="true"><path d="M0 10 H50 M70 10 H120" stroke="#C9A04A" stroke-width="1"/><path d="M60 3 L67 10 L60 17 L53 10Z" fill="#C9A04A"/></svg>
     </div>
     <div id="people"></div>
-    <a class="scrib" href="#story" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
+  </div>
+</section>
+
+<!-- 4a. Families -->
+<section id="families">
+  <div class="wrap reveal">
+    <h2 class="h-caps" id="famTitle"></h2>
+    <div class="fam" id="fam"></div>
   </div>
 </section>
 
@@ -428,7 +464,6 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
     <p class="lead">Three days, seven celebrations, one forever.</p>
     <p class="sub-caps" style="margin-top:10px">Tap an event to see the details</p>
     <div id="days"></div>
-    <a class="scrib" href="#dresscode" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
   </div>
 </section>
 
@@ -444,7 +479,6 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
     <h2 class="h-caps">Dress Code</h2>
     <p class="lead">A celebration of style and tradition. Find your perfect look for every occasion.</p>
     <div class="dress" id="dress"></div>
-    <a class="scrib" href="#stay" aria-label="Scroll down"><span>scroll down</span><svg viewBox="0 0 46 62" aria-hidden="true"><path d="M23 3 C10 10 34 18 22 26 C12 33 32 38 23 46 L23 58 M15 50 L23 58 L31 50"/></svg></a>
   </div>
 </section>
 
@@ -472,14 +506,15 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
 <section id="rsvp">
   <div class="wrap reveal">
     <h2 class="h-caps">Pick Your Side</h2>
-    <p class="lead">Whose side are you cheering for? Tap to join, and it goes along with your reply.</p>
+    <p class="lead">Whose side are you cheering for? Tap to join the team!</p>
     <div class="sides" id="sides"></div>
 
     <div class="rsvp" style="margin-top:40px">
       <h2 class="h-caps" style="font-size:1.8rem">Will You Join Us?</h2>
       <p class="lead" id="rsvpBy" style="margin-top:6px"></p>
-      <p class="hint" style="margin-top:2px">Your reply opens straight in WhatsApp.</p>
+      <p class="hint" id="waHint" style="margin-top:2px">Your reply opens straight in WhatsApp.</p>
       <p class="note-box" id="rsvpSoon" hidden>RSVP details will be shared soon.</p>
+      <div class="rc" id="rsvpContacts" hidden></div>
       <form id="form" novalidate>
         <label for="fName">Full name *</label>
         <input id="fName" type="text" autocomplete="name" required>
@@ -520,7 +555,8 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
 <!-- 9. Footer -->
 <footer>
   <div class="wrap">
-    <svg class="mono" viewBox="0 0 300 300" id="mono" aria-hidden="true"></svg>
+    <img class="mono logo" src="images/logo.webp" alt="Sejal & Rachit monogram" width="970" height="779" loading="lazy">
+    <p class="sub-caps tag-slot" style="margin-top:14px;letter-spacing:.16em;font-style:normal;text-transform:none;font-size:.9rem"></p>
     <p id="footText"></p>
   </div>
 </footer>
@@ -561,7 +597,7 @@ $("invPeople").innerHTML = first.map(function(p, i){
   var lines = p === C.groom ? I.groomLines : I.brideLines;
   return (i ? '<p class="with">with</p>' : '') + '<div class="inv-person"><p class="script">' + esc(p.first) + '</p>' + lines.map(function(l){ return '<p>' + esc(l) + '</p>'; }).join('') + '</div>';
 }).join('');
-$("invWhen").textContent = I.when; $("invClose").textContent = I.closing; $("regards").textContent = I.regards;
+$("invWhen").textContent = I.when; $("invClose").textContent = I.closing; (function(r){ var i = r.indexOf(","), rg = $("regards"); if (i < 0) { rg.textContent = r; return; } rg.textContent = r.slice(0, i + 1); var sp = document.createElement("span"); sp.textContent = r.slice(i + 1).trim(); rg.appendChild(sp); })(I.regards);
 $("storyIntro").textContent = C.storyIntro || "A few of our favourite moments, on the way to forever.";
 $("storyList").innerHTML = C.story.map(function(st, i){
   return '<figure class="polaroid" style="--r:' + (i % 2 ? 1.2 : -1.2) + 'deg"><img src="' + esc(st.photo) + '" alt="" loading="lazy" decoding="async" style="object-position:' + esc(st.pos || "50% 40%") + '"><figcaption>' + esc(st.caption) + '</figcaption></figure>';
@@ -654,18 +690,7 @@ var st = document.createElement("style");
 st.textContent = "";
 document.head.appendChild(st);
 
-/* ---------- Villa and monogram ---------- */
-(function(){
-  var m = $("mono");
-  el("rect", {x:"12", y:"12", width:"276", height:"276", rx:"6", fill:"#EAF4F3", stroke:"#1E5B66", "stroke-width":"2"}, m);
-  el("rect", {x:"24", y:"24", width:"252", height:"252", fill:"none", stroke:"#C9A04A", "stroke-dasharray":"2 5"}, m);
-  el("path", {d:"M150 52 L248 150 L150 248 L52 150 Z", fill:"#FBF5E3", stroke:"#1E5B66", "stroke-width":"1.5"}, m);
-  [[150,60],[150,240],[60,150],[240,150]].forEach(function(b, j){ bloom(m, b[0], b[1], 12, j*30, j % 2 ? "#F7B7A3" : "#fff"); });
-  var t = el("text", {x:"150", y:"166", "text-anchor":"middle", "font-family":"Pinyon Script, cursive", "font-size":"52", fill:"#1E5B66"}, m);
-  t.textContent = C.initials.replace(" ", " · ");
-  var d = el("text", {x:"150", y:"200", "text-anchor":"middle", "font-family":"Marcellus, serif", "font-size":"11", "letter-spacing":"3", fill:"#5F6F72"}, m);
-  d.textContent = (C.hashtag || "").toUpperCase();
-})();
+
 
 /* ---------- Celebrations ---------- */
 var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -723,7 +748,29 @@ if (C.dressCode && C.dressCode.length) {
     return '<figure class="look">' + (dc.image ? '<img src="' + esc(dc.image) + '" alt="" loading="lazy">' : '') + '<figcaption><span class="script">' + esc(dc.event) + '</span><span class="lk">' + esc(dc.label) + '</span></figcaption></figure>';
   }).join('');
 } else { $("dresscode").hidden = true; }
-if (!C.whatsapp) { $("form").querySelectorAll("label,input,textarea,#attend,#evWrap,.lbl,.err,button[type=submit]").forEach(function(n){ n.hidden = true; }); $("rsvpSoon").hidden = false; }
+if (!C.whatsapp) { $("form").querySelectorAll("label,input,textarea,#attend,#evWrap,.lbl,.err,button[type=submit]").forEach(function(n){ n.hidden = true; }); $("rsvpSoon").hidden = false; $("waHint").hidden = true; }
+
+/* ---------- Families ---------- */
+(function(F){
+  if (!F) { $("families").hidden = true; return; }
+  $("famTitle").textContent = F.title;
+  function col(f){ return '<div class="fam-col"><h3>' + esc(f.heading) + '</h3><ul>' + f.members.map(function(m){ return '<li><b>' + esc(m[0]) + '</b><span>' + esc(m[1]) + '</span></li>'; }).join('') + '</ul><p class="fam-end">' + esc(f.closing) + '</p></div>'; }
+  $("fam").innerHTML = col(F.groom) + '<div class="fam-sep" aria-hidden="true"><span></span><i></i><span></span></div>' + col(F.bride);
+})(C.families);
+/* ---------- RSVP contacts ---------- */
+(function(R){
+  if (!R || !R.length) return;
+  var CALL = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+  var WA = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.6 2.3A7.8 7.8 0 0 0 1.4 11.8L.3 15.7l4-1A7.8 7.8 0 0 0 16 8a7.7 7.7 0 0 0-2.4-5.7ZM8 14.3a6.5 6.5 0 0 1-3.3-.9l-.2-.1-2.4.6.6-2.3-.2-.3A6.5 6.5 0 1 1 8 14.3Zm3.6-4.9c-.2-.1-1.2-.6-1.3-.6-.2-.1-.3-.1-.4.1l-.6.7c-.1.1-.2.1-.4 0a5.3 5.3 0 0 1-2.6-2.3c-.2-.3.2-.3.6-1 .1-.1 0-.2 0-.3l-.6-1.4c-.2-.4-.3-.3-.4-.3h-.4a.7.7 0 0 0-.5.2 2.2 2.2 0 0 0-.7 1.7 3.8 3.8 0 0 0 .8 2 8.7 8.7 0 0 0 3.4 3c1.3.5 1.8.6 2.4.5a2 2 0 0 0 1.3-.9 1.6 1.6 0 0 0 .1-.9c0-.1-.2-.2-.4-.3Z"/></svg>';
+  var txt = encodeURIComponent("Hi! RSVP for " + C.groom.first + " & " + C.bride.first + "'s wedding: ");
+  $("rsvpContacts").innerHTML = R.map(function(g){
+    return '<div class="rc-side"><h3>' + esc(g.side) + '</h3>' + g.people.map(function(p){
+      var d = p.phone.replace(/[^0-9]/g, "");
+      return '<div class="rc-p"><div><b>' + esc(p.name) + '</b><small>' + esc(p.phone) + '</small></div><div class="rc-acts"><a href="tel:+' + d + '" aria-label="Call ' + esc(p.name) + '">' + CALL + '</a><a class="wa" href="https://wa.me/' + d + '?text=' + txt + '" target="_blank" rel="noopener" aria-label="WhatsApp ' + esc(p.name) + '">' + WA + '</a></div></div>';
+    }).join('') + '</div>';
+  }).join('');
+  $("rsvpContacts").hidden = false; $("rsvpSoon").hidden = true;
+})(C.rsvpContacts);
 
 /* ---------- Pick your side ---------- */
 var side = "";

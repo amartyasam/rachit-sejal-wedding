@@ -139,8 +139,54 @@ window.INVITE = {
     mapUrl: "https://www.google.com/maps/place/Sterling+Puri/@19.7827637,85.7819594,17z"
   },
 
-  /* ---------- RSVP: TO BE SHARED ---------- */
-  rsvpBy: "Kindly reply at the earliest",
+  /* ---------- Families (groom first, then bride) ---------- */
+  families: {
+    title: "With Love & Blessings From",
+    groom: {
+      heading: "The Groom's Family",
+      members: [
+        ["Satyanarayan Kedia & Nirmala Devi Kedia", "Dadaji & Dadiji"],
+        ["Manoj Kedia & Kavita Kedia", "Tauji & Taiji"],
+        ["Sajjan Kedia & Sushma Kedia", "Parents"],
+        ["Sarat Kedia & Sharmilla Kedia", "Chacha & Chachi"],
+        ["Ravi Chaudhary & Sunita Chaudhary", "Fufaji & Buaji"],
+        ["Rajesh Agarwal & Seema Agarwal", "Fufaji & Buaji"],
+        ["Harshit Agarwal & Sneha Agarwal", "Jiju & Didi"],
+        ["Late Shyam Sundar Kejriwal & Sarbati Devi Kejriwal", "Nanaji & Naniji"]
+      ],
+      closing: "& the Entire Kedia Family"
+    },
+    bride: {
+      heading: "The Bride's Family",
+      members: [
+        ["Bijay Kumar Dalmia & Sushila Devi Dalmia", "Dadaji & Dadiji"],
+        ["Rabindra Kumar Dalmia & Kanta Devi Dalmia", "Tauji & Taiji"],
+        ["Shiv Kumar Dalmia & Kavita Devi Dalmia", "Parents"],
+        ["Jintendra Kumar Dalmia & Babita Devi Dalmia", "Chacha & Chachi"],
+        ["Mukesh Agarwal & Saroj Agarwal", "Fufaji & Buaji"],
+        ["Satish Agarwal & Padma Agarwal", "Fufaji & Buaji"],
+        ["Dinesh Agarwal & Lalita Agarwal", "Fufaji & Buaji"],
+        ["Jitendra Agrawal & Disha Dalmia", "Jiju & Didi"],
+        ["Kishanlal Mittal & Dhano Devi Mittal", "Nanaji & Naniji"]
+      ],
+      closing: "& the Entire Dalmia Family"
+    }
+  },
+
+  /* ---------- RSVP ---------- */
+  rsvpBy: "For RSVP, kindly get in touch with",
+  rsvpContacts: [
+    { side: "Kedia Family", people: [
+      { name: "Garvit Kedia",   phone: "+91 88118 10913" },
+      { name: "Nishant Kedia",  phone: "+91 80115 14090" },
+      { name: "Nihal Kedia",    phone: "+91 91192 99452" }
+    ]},
+    { side: "Dalmia Family", people: [
+      { name: "Abhishek Dalmia", phone: "+91 98170 58818" },
+      { name: "Krishna Dalmia",  phone: "+91 86380 64071" },
+      { name: "Paras Dalmia",    phone: "+91 86385 81942" }
+    ]}
+  ],
   whatsapp: "",                   /* country code + number, no + or spaces; empty hides the RSVP form */
 
   /* ---------- Music and footer ---------- */
