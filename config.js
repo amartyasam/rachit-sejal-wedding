@@ -190,6 +190,7 @@ window.INVITE = {
   whatsapp: "",                   /* country code + number, no + or spaces; empty hides the RSVP form */
 
   /* ---------- Music and footer ---------- */
-  music: "",                      /* e.g. "audio/music.mp3": leave empty for no music */
+  musicIntro: "audio/intro.mp3",  /* plays on the opening record-box screen */
+  music: "audio/main.mp3",        /* starts when the car page appears, loops forever; empty = no music */
   footer: "With love and regards, Kedia & Dalmia Family"
 };

@@ -356,6 +356,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
   <span class="tap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5c0 3.6-2.4 6.5-6 6.5h-.6c-2 0-3.4-.8-4.6-2.4L4.2 14.3a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg><span id="tapText"></span></span>
 </div>
 
+<audio id="introAudio" preload="auto"></audio>
 <audio id="bgm" loop preload="auto"></audio>
 
 <!-- 2. Cover -->
@@ -555,7 +556,7 @@ footer p{color:var(--muted);font-style:italic;margin-top:14px}
 <!-- 9. Footer -->
 <footer>
   <div class="wrap">
-    <img class="mono logo" src="images/logo.webp" alt="Sejal & Rachit monogram" width="970" height="779" loading="lazy">
+    <img class="mono logo" src="images/logo.webp" alt="Sejal & Rachit monogram" width="569" height="455" loading="lazy">
     <p class="sub-caps tag-slot" style="margin-top:14px;letter-spacing:.16em;font-style:normal;text-transform:none;font-size:.9rem"></p>
     <p id="footText"></p>
   </div>
@@ -874,20 +875,30 @@ $("calBtn").addEventListener("click", function(){
 });
 
 /* ---------- Music ---------- */
-var bgm = $("bgm"), musicBtn = $("musicBtn"), wantMusic = true;
+var bgm = $("bgm"), ia = $("introAudio"), musicBtn = $("musicBtn"), wantMusic = true, mainOn = false;
 if (C.music) bgm.src = C.music;
+if (C.musicIntro) ia.src = C.musicIntro;
 function setIcon(on){ $("icPause").style.display = on ? "" : "none"; $("icPlay").style.display = on ? "none" : ""; musicBtn.setAttribute("aria-label", on ? "Pause music" : "Play music"); }
 function play(){ if (!C.music) return; var p = bgm.play(); if (p && p.then) p.then(function(){ setIcon(true); }).catch(function(){ setIcon(false); }); }
+/* Opening song: try straight away; most phones wait for the first tap */
+function playIntro(){ if (!C.musicIntro || mainOn || !ia.paused) return; ia.volume = 1; var p = ia.play(); if (p && p.catch) p.catch(function(){}); }
+playIntro();
+/* Unlock the main song inside the tap so it can start later on iPhone */
+function unlockMain(){ if (!C.music || mainOn) return; bgm.muted = true; var p = bgm.play(); if (p && p.then) p.then(function(){ if (!mainOn) { bgm.pause(); bgm.currentTime = 0; } bgm.muted = false; }).catch(function(){ bgm.muted = false; }); }
+function startMain(){
+  if (mainOn) return; mainOn = true;
+  if (!ia.paused) { var v = 1, f = setInterval(function(){ v -= 0.1; if (v <= 0) { clearInterval(f); ia.pause(); } else ia.volume = Math.max(0, v); }, 40); }
+  bgm.currentTime = 0; bgm.muted = false; if (wantMusic) play();
+}
 musicBtn.onclick = function(){ if (bgm.paused) { wantMusic = true; play(); } else { wantMusic = false; bgm.pause(); setIcon(false); } };
-document.addEventListener("visibilitychange", function(){ if (document.hidden) bgm.pause(); else if (wantMusic && opened) play(); });
-
+document.addEventListener("visibilitychange", function(){ if (document.hidden) { bgm.pause(); ia.pause(); } else if (wantMusic && mainOn) play(); });
 /* ---------- Opening ---------- */
 var intro = $("intro"), opened = false;
 function openInvite(){
   if (opened) return; opened = true;
-  play();
+  playIntro(); unlockMain();
   $("player").classList.add("open"); intro.classList.add("opened"); setTimeout(drive, reduce ? 0 : 2600);
-  setTimeout(function(){ intro.classList.add("leave"); document.body.classList.remove("locked"); musicBtn.hidden = !C.music; drive(); cards.forEach(function(c){ c.repaint(); }); }, reduce ? 150 : 2900);
+  setTimeout(function(){ intro.classList.add("leave"); document.body.classList.remove("locked"); musicBtn.hidden = !C.music; startMain(); drive(); cards.forEach(function(c){ c.repaint(); }); }, reduce ? 150 : 2900);
   setTimeout(function(){ intro.hidden = true; }, reduce ? 500 : 3550);
 }
 intro.addEventListener("click", openInvite);
